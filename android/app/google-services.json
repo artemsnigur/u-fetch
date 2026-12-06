@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "782437917890",
+    "project_id": "u-fetch-amov-g2l6i",
+    "storage_bucket": "u-fetch-amov-g2l6i.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782437917890:android:84a1d1af236aa3bb0ec75b",
+        "android_client_info": {
+          "package_name": "pt.isec.amov.u_fetch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCW7JVB6GDq478_tZWXx0Pdx_iJ6pPhQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
