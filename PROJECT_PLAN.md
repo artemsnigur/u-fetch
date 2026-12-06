@@ -133,16 +133,16 @@ GitHub issues, milestone **Submission**. Branch names: `feature/<ID>-<short-name
 
 | ID | Task | Owner | Days |
 | --- | --- | --- | --- |
-| D0 | Contract, models, fakes, dependencies, Firebase project | Artem | Sun 6 – Mon 7 |
-| D1 | GNews client: parsing, errors, cache, language | Artem | Mon 7 |
-| D2 | Firestore: anonymous sign-in, favourites, categories, rules | Artem | Tue 8 |
-| D3 | Language preference and locale resolution | Artem | Tue 8 |
-| D4 | Tests, report, demo data, ZIP | Artem | Thu 10 – Sat 12 |
-| U0 | App shell: theme, bottom navigation, routes, localization setup | Musa | Mon 7 |
-| U1 | Home and news list: cards, refresh, loading/error/empty states | Musa | Tue 8 |
-| U2 | Article details and favourites screen | Musa | Wed 9 |
-| U3 | Categories, search with filters, settings screen | Musa | Wed 9 |
-| U4 | Landscape, accessibility, screenshots, report sections | Musa | Thu 10 – Fri 11 |
+| D0 (#1) | Contract, models, fakes, dependencies, Firebase project | Artem | Sun 6 – Mon 7 |
+| D1 (#2) | GNews client: parsing, errors, cache, language | Artem | Mon 7 |
+| D2 (#3) | Firestore: anonymous sign-in, favourites, categories, rules | Artem | Tue 8 |
+| D3 (#4) | Language preference and locale resolution | Artem | Tue 8 |
+| D4 (#5) | Tests, report, demo data, ZIP | Artem | Thu 10 – Sat 12 |
+| U0 (#6) | App shell: theme, bottom navigation, routes, localization setup | Musa | Mon 7 |
+| U1 (#7) | Home and news list: cards, refresh, loading/error/empty states | Musa | Tue 8 |
+| U2 (#8) | Article details and favourites screen | Musa | Wed 9 |
+| U3 (#9) | Categories, search with filters, settings screen | Musa | Wed 9 |
+| U4 (#10) | Landscape, accessibility, screenshots, report sections | Musa | Thu 10 – Fri 11 |
 
 ## 5. Git workflow
 
