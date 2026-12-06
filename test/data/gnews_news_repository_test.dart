@@ -105,6 +105,6 @@ void main() {
       return http.Response.bytes(utf8.encode(okBody), 200);
     })).forCategory(politics, lang: 'en');
     expect(sent.path, '/api/v4/search');
-    expect(sent.queryParameters, containsPair('q', 'politics'));
+    expect(sent.queryParameters, containsPair('q', 'politics OR política'));
   });
 }
