@@ -1,0 +1,10 @@
+# Review requests are assigned automatically from this file.
+# Default: Artem reviews everything not matched below (screens, widgets, localization).
+*                       @artemsnigur
+
+# Data layer is reviewed by Musa.
+/lib/models/            @Musababa123-code
+/lib/data/              @Musababa123-code
+/lib/state/             @Musababa123-code
+/lib/config.dart        @Musababa123-code
+/firestore.rules        @Musababa123-code
