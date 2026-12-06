@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-/// Root widget. Placeholder until U0 adds the theme, localization and bottom navigation.
+import 'state/settings_controller.dart';
+
+/// Root widget. Placeholder screen until U0 adds the theme, the app strings and bottom navigation.
 class UFetchApp extends StatelessWidget {
   const UFetchApp({super.key});
 
@@ -9,7 +12,14 @@ class UFetchApp extends StatelessWidget {
     return MaterialApp(
       title: 'U-Fetch',
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: const Scaffold(body: Center(child: Text('U-Fetch'))),
+      locale: context.watch<SettingsController>().locale,
+      supportedLocales: SettingsController.supportedLocales,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: Center(child: Text('U-Fetch (${Localizations.localeOf(context).languageCode})')),
+        ),
+      ),
     );
   }
 }
