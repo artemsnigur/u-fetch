@@ -1,0 +1,12 @@
+{
+  "@@locale": "pt",
+  "appTitle": "U-Fetch",
+  "navHome": "Início",
+  "navCategories": "Categorias",
+  "navFavourites": "Favoritos",
+  "navSettings": "Definições",
+  "navSearch": "Pesquisar",
+  "newsListTitle": "Notícias",
+  "articleDetailsTitle": "Artigo",
+  "shellPlaceholder": "Ecrã de {section}"
+}

@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+  "appTitle": "U-Fetch",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation label for the Home tab"
+  },
+  "navCategories": "Categories",
+  "@navCategories": {
+    "description": "Bottom navigation label for the Categories tab"
+  },
+  "navFavourites": "Favourites",
+  "@navFavourites": {
+    "description": "Bottom navigation label for the Favourites tab"
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Bottom navigation label for the Settings tab"
+  },
+  "navSearch": "Search",
+  "@navSearch": {
+    "description": "Title and tooltip for the Search screen"
+  },
+  "newsListTitle": "News",
+  "@newsListTitle": {
+    "description": "Fallback title for the category news list screen"
+  },
+  "articleDetailsTitle": "Article",
+  "@articleDetailsTitle": {
+    "description": "Title for the article details screen"
+  },
+  "shellPlaceholder": "{section} screen",
+  "@shellPlaceholder": {
+    "description": "Placeholder text shown inside screens until implemented",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  }
+}
