@@ -37,4 +37,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String shellPlaceholder(String section) {
     return '$section screen';
   }
+
+  @override
+  String get homeSubtitle => 'Top stories and news by category';
+
+  @override
+  String get featuredNews => 'Featured';
+
+  @override
+  String get latestNews => 'Latest news';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get loadingNews => 'Loading news…';
+
+  @override
+  String get emptyNewsTitle => 'No articles found';
+
+  @override
+  String get emptyNewsMessage =>
+      'Pull down or refresh to check for new headlines.';
+
+  @override
+  String get errorNoInternet =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get errorTimeout => 'The request timed out. Please try again.';
+
+  @override
+  String get errorQuotaExceeded => 'Daily news limit reached. Try again later.';
+
+  @override
+  String get errorUnauthorized => 'News API key is missing or invalid.';
+
+  @override
+  String get errorServer => 'The news service is temporarily unavailable.';
+
+  @override
+  String get errorInvalidResponse =>
+      'Received an unexpected response from the news service.';
+
+  @override
+  String get errorUnexpected => 'Something went wrong while loading news.';
 }

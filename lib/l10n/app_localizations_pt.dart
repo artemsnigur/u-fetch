@@ -37,4 +37,55 @@ class AppLocalizationsPt extends AppLocalizations {
   String shellPlaceholder(String section) {
     return 'Ecrã de $section';
   }
+
+  @override
+  String get homeSubtitle => 'Destaques e notícias por categoria';
+
+  @override
+  String get featuredNews => 'Em destaque';
+
+  @override
+  String get latestNews => 'Últimas notícias';
+
+  @override
+  String get refresh => 'Atualizar';
+
+  @override
+  String get retry => 'Tentar novamente';
+
+  @override
+  String get loadingNews => 'A carregar notícias…';
+
+  @override
+  String get emptyNewsTitle => 'Nenhum artigo encontrado';
+
+  @override
+  String get emptyNewsMessage =>
+      'Deslize para baixo ou atualize para procurar notícias.';
+
+  @override
+  String get errorNoInternet =>
+      'Sem ligação à internet. Verifique a rede e tente novamente.';
+
+  @override
+  String get errorTimeout => 'O pedido expirou. Tente novamente.';
+
+  @override
+  String get errorQuotaExceeded =>
+      'Limite diário de notícias atingido. Tente mais tarde.';
+
+  @override
+  String get errorUnauthorized =>
+      'A chave da API de notícias está em falta ou é inválida.';
+
+  @override
+  String get errorServer =>
+      'O serviço de notícias está temporariamente indisponível.';
+
+  @override
+  String get errorInvalidResponse =>
+      'Resposta inesperada do serviço de notícias.';
+
+  @override
+  String get errorUnexpected => 'Ocorreu um erro ao carregar as notícias.';
 }

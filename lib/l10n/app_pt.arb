@@ -8,5 +8,20 @@
   "navSearch": "Pesquisar",
   "newsListTitle": "Notícias",
   "articleDetailsTitle": "Artigo",
-  "shellPlaceholder": "Ecrã de {section}"
+  "shellPlaceholder": "Ecrã de {section}",
+  "homeSubtitle": "Destaques e notícias por categoria",
+  "featuredNews": "Em destaque",
+  "latestNews": "Últimas notícias",
+  "refresh": "Atualizar",
+  "retry": "Tentar novamente",
+  "loadingNews": "A carregar notícias…",
+  "emptyNewsTitle": "Nenhum artigo encontrado",
+  "emptyNewsMessage": "Deslize para baixo ou atualize para procurar notícias.",
+  "errorNoInternet": "Sem ligação à internet. Verifique a rede e tente novamente.",
+  "errorTimeout": "O pedido expirou. Tente novamente.",
+  "errorQuotaExceeded": "Limite diário de notícias atingido. Tente mais tarde.",
+  "errorUnauthorized": "A chave da API de notícias está em falta ou é inválida.",
+  "errorServer": "O serviço de notícias está temporariamente indisponível.",
+  "errorInvalidResponse": "Resposta inesperada do serviço de notícias.",
+  "errorUnexpected": "Ocorreu um erro ao carregar as notícias."
 }

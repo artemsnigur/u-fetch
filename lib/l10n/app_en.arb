@@ -40,5 +40,65 @@
         "type": "String"
       }
     }
+  },
+  "homeSubtitle": "Top stories and news by category",
+  "@homeSubtitle": {
+    "description": "Tagline shown in the Home screen header"
+  },
+  "featuredNews": "Featured",
+  "@featuredNews": {
+    "description": "Section title for the featured article on Home"
+  },
+  "latestNews": "Latest news",
+  "@latestNews": {
+    "description": "Section title for latest articles on Home"
+  },
+  "refresh": "Refresh",
+  "@refresh": {
+    "description": "Action label and tooltip for refreshing news"
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Button label on error views to retry loading"
+  },
+  "loadingNews": "Loading news…",
+  "@loadingNews": {
+    "description": "Message shown while news articles are loading"
+  },
+  "emptyNewsTitle": "No articles found",
+  "@emptyNewsTitle": {
+    "description": "Heading shown when a news request returns an empty list"
+  },
+  "emptyNewsMessage": "Pull down or refresh to check for new headlines.",
+  "@emptyNewsMessage": {
+    "description": "Subtitle shown when a news list is empty"
+  },
+  "errorNoInternet": "No internet connection. Check your network and try again.",
+  "@errorNoInternet": {
+    "description": "Error message for NewsErrorKind.noInternet"
+  },
+  "errorTimeout": "The request timed out. Please try again.",
+  "@errorTimeout": {
+    "description": "Error message for NewsErrorKind.timeout"
+  },
+  "errorQuotaExceeded": "Daily news limit reached. Try again later.",
+  "@errorQuotaExceeded": {
+    "description": "Error message for NewsErrorKind.quotaExceeded"
+  },
+  "errorUnauthorized": "News API key is missing or invalid.",
+  "@errorUnauthorized": {
+    "description": "Error message for NewsErrorKind.unauthorized"
+  },
+  "errorServer": "The news service is temporarily unavailable.",
+  "@errorServer": {
+    "description": "Error message for NewsErrorKind.server"
+  },
+  "errorInvalidResponse": "Received an unexpected response from the news service.",
+  "@errorInvalidResponse": {
+    "description": "Error message for NewsErrorKind.invalidResponse"
+  },
+  "errorUnexpected": "Something went wrong while loading news.",
+  "@errorUnexpected": {
+    "description": "Fallback error message when an unknown error occurs"
   }
 }

@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:u_fetch/app.dart';
+import 'package:u_fetch/data/fake/fake_news_repository.dart';
 import 'package:u_fetch/data/fake/fake_stores.dart';
+import 'package:u_fetch/data/news_repository.dart';
 import 'package:u_fetch/models/article.dart';
 import 'package:u_fetch/models/news_category.dart';
 import 'package:u_fetch/routes.dart';
@@ -11,9 +13,14 @@ import 'package:u_fetch/screens/news_list/news_list_screen.dart';
 import 'package:u_fetch/screens/search/search_screen.dart';
 import 'package:u_fetch/state/settings_controller.dart';
 
-Widget _buildTestApp(SettingsController settings) {
-  return ChangeNotifierProvider.value(
-    value: settings,
+Widget _buildTestApp(SettingsController settings, {NewsRepository? newsRepository}) {
+  return MultiProvider(
+    providers: [
+      Provider<NewsRepository>.value(
+        value: newsRepository ?? FakeNewsRepository(delay: Duration.zero),
+      ),
+      ChangeNotifierProvider.value(value: settings),
+    ],
     child: const UFetchApp(),
   );
 }
@@ -32,17 +39,23 @@ void main() {
 
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
-    expect(find.text('U-Fetch'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('U-Fetch')), findsOneWidget);
 
-    await tester.tap(find.text('Categories'));
+    await tester.tap(
+      find.descendant(of: find.byType(NavigationBar), matching: find.text('Categories')),
+    );
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Categories')), findsOneWidget);
 
-    await tester.tap(find.text('Favourites'));
+    await tester.tap(
+      find.descendant(of: find.byType(NavigationBar), matching: find.text('Favourites')),
+    );
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Favourites')), findsOneWidget);
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(
+      find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')),
+    );
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Settings')), findsOneWidget);
   });
@@ -61,7 +74,9 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
 
-    await tester.tap(find.text('Favourites'));
+    await tester.tap(
+      find.descendant(of: find.byType(NavigationRail), matching: find.text('Favourites')),
+    );
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Favourites')), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -111,6 +126,10 @@ void main() {
   });
 
   testWidgets('updates labels when switching between English and Portuguese', (tester) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     final settings = SettingsController(FakeSettingsRepository());
     await settings.setLanguage('en');
 
@@ -121,8 +140,8 @@ void main() {
     await settings.setLanguage('pt');
     await tester.pumpAndSettle();
     expect(find.text('Início'), findsOneWidget);
-    expect(find.text('Categorias'), findsOneWidget);
-    expect(find.text('Favoritos'), findsOneWidget);
-    expect(find.text('Definições'), findsOneWidget);
+    expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('Categorias')), findsOneWidget);
+    expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('Favoritos')), findsOneWidget);
+    expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('Definições')), findsOneWidget);
   });
 }

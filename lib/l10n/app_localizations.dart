@@ -151,6 +151,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{section} screen'**
   String shellPlaceholder(String section);
+
+  /// Tagline shown in the Home screen header
+  ///
+  /// In en, this message translates to:
+  /// **'Top stories and news by category'**
+  String get homeSubtitle;
+
+  /// Section title for the featured article on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get featuredNews;
+
+  /// Section title for latest articles on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Latest news'**
+  String get latestNews;
+
+  /// Action label and tooltip for refreshing news
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// Button label on error views to retry loading
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// Message shown while news articles are loading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading news…'**
+  String get loadingNews;
+
+  /// Heading shown when a news request returns an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No articles found'**
+  String get emptyNewsTitle;
+
+  /// Subtitle shown when a news list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down or refresh to check for new headlines.'**
+  String get emptyNewsMessage;
+
+  /// Error message for NewsErrorKind.noInternet
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your network and try again.'**
+  String get errorNoInternet;
+
+  /// Error message for NewsErrorKind.timeout
+  ///
+  /// In en, this message translates to:
+  /// **'The request timed out. Please try again.'**
+  String get errorTimeout;
+
+  /// Error message for NewsErrorKind.quotaExceeded
+  ///
+  /// In en, this message translates to:
+  /// **'Daily news limit reached. Try again later.'**
+  String get errorQuotaExceeded;
+
+  /// Error message for NewsErrorKind.unauthorized
+  ///
+  /// In en, this message translates to:
+  /// **'News API key is missing or invalid.'**
+  String get errorUnauthorized;
+
+  /// Error message for NewsErrorKind.server
+  ///
+  /// In en, this message translates to:
+  /// **'The news service is temporarily unavailable.'**
+  String get errorServer;
+
+  /// Error message for NewsErrorKind.invalidResponse
+  ///
+  /// In en, this message translates to:
+  /// **'Received an unexpected response from the news service.'**
+  String get errorInvalidResponse;
+
+  /// Fallback error message when an unknown error occurs
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading news.'**
+  String get errorUnexpected;
 }
 
 class _AppLocalizationsDelegate
