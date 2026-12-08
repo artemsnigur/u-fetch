@@ -55,7 +55,7 @@ class EmptyView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return _StatusFrame(
-      visual: Icon(icon, size: 48, color: color),
+      visual: ExcludeSemantics(child: Icon(icon, size: 48, color: color)),
       title: title ?? l10n.emptyNewsTitle,
       subtitle: message ?? l10n.emptyNewsMessage,
       action: onRefresh == null
@@ -80,13 +80,18 @@ class ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return _StatusFrame(
-      visual: Icon(_iconForError(error), size: 48, color: theme.colorScheme.error),
-      title: newsErrorMessage(l10n, error),
-      action: FilledButton.icon(
-        onPressed: onRetry,
-        icon: const Icon(Icons.refresh),
-        label: Text(l10n.retry),
+    return Semantics(
+      liveRegion: true,
+      child: _StatusFrame(
+        visual: ExcludeSemantics(
+          child: Icon(_iconForError(error), size: 48, color: theme.colorScheme.error),
+        ),
+        title: newsErrorMessage(l10n, error),
+        action: FilledButton.icon(
+          onPressed: onRetry,
+          icon: const Icon(Icons.refresh),
+          label: Text(l10n.retry),
+        ),
       ),
     );
   }

@@ -211,10 +211,13 @@ class _ArticleHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          article.title,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
+        Semantics(
+          header: true,
+          child: Text(
+            article.title,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -256,7 +259,7 @@ class _MetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: color),
+        ExcludeSemantics(child: Icon(icon, size: 16, color: color)),
         const SizedBox(width: 4),
         Flexible(
           child: Text(
@@ -286,10 +289,12 @@ class _PartialContentNotice extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.info_outline,
-              size: 20,
-              color: colorScheme.onSecondaryContainer,
+            ExcludeSemantics(
+              child: Icon(
+                Icons.info_outline,
+                size: 20,
+                color: colorScheme.onSecondaryContainer,
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(

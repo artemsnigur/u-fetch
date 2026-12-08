@@ -54,27 +54,31 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         constraints: const BoxConstraints(maxWidth: _maxContentWidth),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              OutlinedButton.icon(
-                onPressed: () => _showAddTopicDialog(context, controller),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.addTopic),
-              ),
-              const SizedBox(width: 8),
-              _editing
-                  ? FilledButton.tonalIcon(
-                      onPressed: () => setState(() => _editing = false),
-                      icon: const Icon(Icons.check),
-                      label: Text(l10n.done),
-                    )
-                  : OutlinedButton.icon(
-                      onPressed: () => setState(() => _editing = true),
-                      icon: const Icon(Icons.tune),
-                      label: Text(l10n.manageCategories),
-                    ),
-            ],
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => _showAddTopicDialog(context, controller),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.addTopic),
+                ),
+                _editing
+                    ? FilledButton.tonalIcon(
+                        onPressed: () => setState(() => _editing = false),
+                        icon: const Icon(Icons.check),
+                        label: Text(l10n.done),
+                      )
+                    : OutlinedButton.icon(
+                        onPressed: () => setState(() => _editing = true),
+                        icon: const Icon(Icons.tune),
+                        label: Text(l10n.manageCategories),
+                      ),
+              ],
+            ),
           ),
         ),
       ),
@@ -257,6 +261,7 @@ class _AddTopicDialogState extends State<_AddTopicDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.addTopicTitle),
       content: Form(
         key: _formKey,
@@ -308,16 +313,18 @@ class _CategoryCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  _iconForCategory(category),
-                  color: colorScheme.onPrimaryContainer,
+              ExcludeSemantics(
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    _iconForCategory(category),
+                    color: colorScheme.onPrimaryContainer,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -342,9 +349,11 @@ class _CategoryCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.chevron_right,
-                color: colorScheme.onSurfaceVariant,
+              ExcludeSemantics(
+                child: Icon(
+                  Icons.chevron_right,
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),

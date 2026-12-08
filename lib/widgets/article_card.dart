@@ -168,7 +168,8 @@ class _ArticleTextBlock extends StatelessWidget {
                 article.sourceName,
                 style: metaStyle?.copyWith(fontWeight: FontWeight.w600),
               ),
-            if (article.sourceName.isNotEmpty) Text('•', style: metaStyle),
+            if (article.sourceName.isNotEmpty)
+              ExcludeSemantics(child: Text('•', style: metaStyle)),
             Text(formattedDate, style: metaStyle),
           ],
         ),

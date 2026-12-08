@@ -122,14 +122,16 @@ class _SearchScreenState extends State<SearchScreen> {
               )
             : null,
       ),
-      body: Column(
-        children: [
-          _buildControls(context, l10n),
-          const Divider(height: 1),
-          Expanded(
-            child: _buildResultsArea(context, l10n, categories),
-          ),
-        ],
+      body: RefreshIndicator(
+        onRefresh: () => _runSearch(refresh: true),
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(child: _buildControls(context, l10n)),
+            const SliverToBoxAdapter(child: Divider(height: 1)),
+            ..._buildResultSlivers(context, l10n, categories),
+          ],
+        ),
       ),
     );
   }
@@ -184,25 +186,22 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    Text(
-                      '${l10n.searchLanguageLabel}:',
-                      style: Theme.of(context).textTheme.labelLarge,
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    '${l10n.searchLanguageLabel}:',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  for (final (code, label) in languageOptions)
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _selectedLang == code,
+                      onSelected: (_) => _selectLanguage(code),
                     ),
-                    const SizedBox(width: 8),
-                    for (final (code, label) in languageOptions) ...[
-                      ChoiceChip(
-                        label: Text(label),
-                        selected: _selectedLang == code,
-                        onSelected: (_) => _selectLanguage(code),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                  ],
-                ),
+                ],
               ),
             ],
           ),
@@ -211,60 +210,80 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildResultsArea(
+  List<Widget> _buildResultSlivers(
     BuildContext context,
     AppLocalizations l10n,
     List<NewsCategory> categories,
   ) {
     if (_lastQuery.isEmpty) {
-      return _buildPromptAndCategories(context, l10n, categories);
+      return [
+        SliverToBoxAdapter(
+          child: _buildPromptAndCategories(context, l10n, categories),
+        ),
+      ];
     }
     if (_isLoading && _results.isEmpty) {
-      return const LoadingView();
+      return const [
+        SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
+      ];
     }
     if (_error != null && _results.isEmpty) {
-      return ErrorView(
-        error: _error!,
-        onRetry: () => _runSearch(refresh: true),
-      );
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: ErrorView(
+            error: _error!,
+            onRetry: () => _runSearch(refresh: true),
+          ),
+        ),
+      ];
     }
     if (_results.isEmpty) {
-      return EmptyView(
-        icon: Icons.search_off,
-        title: l10n.searchNoResultsTitle,
-        message: l10n.searchNoResultsMessage(_lastQuery),
-        onRefresh: () => _runSearch(refresh: true),
-      );
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: EmptyView(
+            icon: Icons.search_off,
+            title: l10n.searchNoResultsTitle,
+            message: l10n.searchNoResultsMessage(_lastQuery),
+            onRefresh: () => _runSearch(refresh: true),
+          ),
+        ),
+      ];
     }
 
-    return RefreshIndicator(
-      onRefresh: () => _runSearch(refresh: true),
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
+    return [
+      SliverPadding(
         padding: const EdgeInsets.symmetric(vertical: 16),
-        itemCount: _results.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 10),
-        itemBuilder: (context, index) {
-          final article = _results[index];
-          return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: ArticleCard(
-                  article: article,
-                  onTap: () => Navigator.pushNamed(
-                    context,
-                    AppRoutes.article,
-                    arguments: article,
+        sliver: SliverList.builder(
+          itemCount: _results.length,
+          itemBuilder: (context, index) {
+            final article = _results[index];
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    0,
+                    16,
+                    index == _results.length - 1 ? 0 : 10,
+                  ),
+                  child: ArticleCard(
+                    article: article,
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.article,
+                      arguments: article,
+                    ),
                   ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
-    );
+    ];
   }
 
   Widget _buildPromptAndCategories(
@@ -273,7 +292,7 @@ class _SearchScreenState extends State<SearchScreen> {
     List<NewsCategory> categories,
   ) {
     final languageCode = Localizations.localeOf(context).languageCode;
-    return SingleChildScrollView(
+    return Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
         child: ConstrainedBox(
@@ -288,11 +307,14 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               if (categories.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text(
-                  l10n.browseCategories,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.browseCategories,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Wrap(
