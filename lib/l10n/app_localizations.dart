@@ -241,6 +241,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong while loading news.'**
   String get errorUnexpected;
+
+  /// Action to add an article to favourites
+  ///
+  /// In en, this message translates to:
+  /// **'Save to favourites'**
+  String get addToFavourites;
+
+  /// Action to remove an article from favourites
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFromFavourites;
+
+  /// Confirmation message when an article is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favourites'**
+  String get addedToFavourites;
+
+  /// Confirmation message when an article is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favourites'**
+  String get removedFromFavourites;
+
+  /// Error message shown if saving or removing a favourite fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update favourites. Please try again.'**
+  String get favouriteSaveError;
+
+  /// Button label to open the full article in the browser
+  ///
+  /// In en, this message translates to:
+  /// **'Open original article'**
+  String get openOriginalArticle;
+
+  /// Button label to read the full article when API content is truncated or missing
+  ///
+  /// In en, this message translates to:
+  /// **'Read full article'**
+  String get readFullArticle;
+
+  /// Error message shown if launching the external article URL fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the article link.'**
+  String get openOriginalError;
+
+  /// Notice shown when article content is truncated or unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Only a preview is available from the news source. Open the original article to read the full text.'**
+  String get partialContentNotice;
+
+  /// Attribution text when an article includes an author name
+  ///
+  /// In en, this message translates to:
+  /// **'By {author}'**
+  String byAuthor(String author);
+
+  /// Heading shown when the user has no favourite articles
+  ///
+  /// In en, this message translates to:
+  /// **'No saved articles'**
+  String get emptyFavouritesTitle;
+
+  /// Subtitle shown when the user has no favourite articles
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the star on any article to save it for offline reading.'**
+  String get emptyFavouritesMessage;
+
+  /// Heading shown if ArticleScreen opens without an article
+  ///
+  /// In en, this message translates to:
+  /// **'Article unavailable'**
+  String get articleNotFound;
+
+  /// Message shown if ArticleScreen opens without an article
+  ///
+  /// In en, this message translates to:
+  /// **'No article details were provided.'**
+  String get articleNotFoundMessage;
 }
 
 class _AppLocalizationsDelegate

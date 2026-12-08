@@ -13,6 +13,7 @@ import 'package:u_fetch/routes.dart';
 import 'package:u_fetch/screens/article/article_screen.dart';
 import 'package:u_fetch/screens/home/home_screen.dart';
 import 'package:u_fetch/screens/news_list/news_list_screen.dart';
+import 'package:u_fetch/state/favourites_controller.dart';
 import 'package:u_fetch/state/settings_controller.dart';
 import 'package:u_fetch/widgets/article_card.dart';
 import 'package:u_fetch/widgets/status_views.dart';
@@ -56,6 +57,9 @@ Widget _wrapWithProviders({
     providers: [
       Provider<NewsRepository>.value(value: repo),
       ChangeNotifierProvider.value(value: settings),
+      ChangeNotifierProvider(
+        create: (_) => FavouritesController(FakeFavouritesRepository()),
+      ),
     ],
     child: Consumer<SettingsController>(
       builder: (context, currentSettings, _) => MaterialApp(

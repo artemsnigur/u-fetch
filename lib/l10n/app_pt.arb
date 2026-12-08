@@ -23,5 +23,19 @@
   "errorUnauthorized": "A chave da API de notícias está em falta ou é inválida.",
   "errorServer": "O serviço de notícias está temporariamente indisponível.",
   "errorInvalidResponse": "Resposta inesperada do serviço de notícias.",
-  "errorUnexpected": "Ocorreu um erro ao carregar as notícias."
+  "errorUnexpected": "Ocorreu um erro ao carregar as notícias.",
+  "addToFavourites": "Guardar nos favoritos",
+  "removeFromFavourites": "Remover dos favoritos",
+  "addedToFavourites": "Adicionado aos favoritos",
+  "removedFromFavourites": "Removido dos favoritos",
+  "favouriteSaveError": "Não foi possível atualizar os favoritos. Tente novamente.",
+  "openOriginalArticle": "Abrir artigo original",
+  "readFullArticle": "Ler artigo completo",
+  "openOriginalError": "Não foi possível abrir a ligação do artigo.",
+  "partialContentNotice": "Apenas uma pré-visualização está disponível na fonte. Abra o artigo original para ler o texto completo.",
+  "byAuthor": "Por {author}",
+  "emptyFavouritesTitle": "Sem artigos guardados",
+  "emptyFavouritesMessage": "Toque na estrela de qualquer artigo para o guardar e ler offline.",
+  "articleNotFound": "Artigo indisponível",
+  "articleNotFoundMessage": "Não foram fornecidos detalhes do artigo."
 }

@@ -100,5 +100,66 @@
   "errorUnexpected": "Something went wrong while loading news.",
   "@errorUnexpected": {
     "description": "Fallback error message when an unknown error occurs"
+  },
+  "addToFavourites": "Save to favourites",
+  "@addToFavourites": {
+    "description": "Action to add an article to favourites"
+  },
+  "removeFromFavourites": "Remove from favourites",
+  "@removeFromFavourites": {
+    "description": "Action to remove an article from favourites"
+  },
+  "addedToFavourites": "Added to favourites",
+  "@addedToFavourites": {
+    "description": "Confirmation message when an article is saved"
+  },
+  "removedFromFavourites": "Removed from favourites",
+  "@removedFromFavourites": {
+    "description": "Confirmation message when an article is removed"
+  },
+  "favouriteSaveError": "Could not update favourites. Please try again.",
+  "@favouriteSaveError": {
+    "description": "Error message shown if saving or removing a favourite fails"
+  },
+  "openOriginalArticle": "Open original article",
+  "@openOriginalArticle": {
+    "description": "Button label to open the full article in the browser"
+  },
+  "readFullArticle": "Read full article",
+  "@readFullArticle": {
+    "description": "Button label to read the full article when API content is truncated or missing"
+  },
+  "openOriginalError": "Could not open the article link.",
+  "@openOriginalError": {
+    "description": "Error message shown if launching the external article URL fails"
+  },
+  "partialContentNotice": "Only a preview is available from the news source. Open the original article to read the full text.",
+  "@partialContentNotice": {
+    "description": "Notice shown when article content is truncated or unavailable"
+  },
+  "byAuthor": "By {author}",
+  "@byAuthor": {
+    "description": "Attribution text when an article includes an author name",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyFavouritesTitle": "No saved articles",
+  "@emptyFavouritesTitle": {
+    "description": "Heading shown when the user has no favourite articles"
+  },
+  "emptyFavouritesMessage": "Tap the star on any article to save it for offline reading.",
+  "@emptyFavouritesMessage": {
+    "description": "Subtitle shown when the user has no favourite articles"
+  },
+  "articleNotFound": "Article unavailable",
+  "@articleNotFound": {
+    "description": "Heading shown if ArticleScreen opens without an article"
+  },
+  "articleNotFoundMessage": "No article details were provided.",
+  "@articleNotFoundMessage": {
+    "description": "Message shown if ArticleScreen opens without an article"
   }
 }

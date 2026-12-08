@@ -85,4 +85,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Something went wrong while loading news.';
+
+  @override
+  String get addToFavourites => 'Save to favourites';
+
+  @override
+  String get removeFromFavourites => 'Remove from favourites';
+
+  @override
+  String get addedToFavourites => 'Added to favourites';
+
+  @override
+  String get removedFromFavourites => 'Removed from favourites';
+
+  @override
+  String get favouriteSaveError =>
+      'Could not update favourites. Please try again.';
+
+  @override
+  String get openOriginalArticle => 'Open original article';
+
+  @override
+  String get readFullArticle => 'Read full article';
+
+  @override
+  String get openOriginalError => 'Could not open the article link.';
+
+  @override
+  String get partialContentNotice =>
+      'Only a preview is available from the news source. Open the original article to read the full text.';
+
+  @override
+  String byAuthor(String author) {
+    return 'By $author';
+  }
+
+  @override
+  String get emptyFavouritesTitle => 'No saved articles';
+
+  @override
+  String get emptyFavouritesMessage =>
+      'Tap the star on any article to save it for offline reading.';
+
+  @override
+  String get articleNotFound => 'Article unavailable';
+
+  @override
+  String get articleNotFoundMessage => 'No article details were provided.';
 }

@@ -11,15 +11,26 @@ import 'package:u_fetch/routes.dart';
 import 'package:u_fetch/screens/article/article_screen.dart';
 import 'package:u_fetch/screens/news_list/news_list_screen.dart';
 import 'package:u_fetch/screens/search/search_screen.dart';
+import 'package:u_fetch/state/favourites_controller.dart';
 import 'package:u_fetch/state/settings_controller.dart';
 
-Widget _buildTestApp(SettingsController settings, {NewsRepository? newsRepository}) {
+Widget _buildTestApp(
+  SettingsController settings, {
+  NewsRepository? newsRepository,
+  FavouritesController? favourites,
+}) {
   return MultiProvider(
     providers: [
       Provider<NewsRepository>.value(
         value: newsRepository ?? FakeNewsRepository(delay: Duration.zero),
       ),
       ChangeNotifierProvider.value(value: settings),
+      if (favourites != null)
+        ChangeNotifierProvider.value(value: favourites)
+      else
+        ChangeNotifierProvider(
+          create: (_) => FavouritesController(FakeFavouritesRepository()),
+        ),
     ],
     child: const UFetchApp(),
   );

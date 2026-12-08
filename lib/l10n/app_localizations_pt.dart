@@ -88,4 +88,52 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Ocorreu um erro ao carregar as notícias.';
+
+  @override
+  String get addToFavourites => 'Guardar nos favoritos';
+
+  @override
+  String get removeFromFavourites => 'Remover dos favoritos';
+
+  @override
+  String get addedToFavourites => 'Adicionado aos favoritos';
+
+  @override
+  String get removedFromFavourites => 'Removido dos favoritos';
+
+  @override
+  String get favouriteSaveError =>
+      'Não foi possível atualizar os favoritos. Tente novamente.';
+
+  @override
+  String get openOriginalArticle => 'Abrir artigo original';
+
+  @override
+  String get readFullArticle => 'Ler artigo completo';
+
+  @override
+  String get openOriginalError => 'Não foi possível abrir a ligação do artigo.';
+
+  @override
+  String get partialContentNotice =>
+      'Apenas uma pré-visualização está disponível na fonte. Abra o artigo original para ler o texto completo.';
+
+  @override
+  String byAuthor(String author) {
+    return 'Por $author';
+  }
+
+  @override
+  String get emptyFavouritesTitle => 'Sem artigos guardados';
+
+  @override
+  String get emptyFavouritesMessage =>
+      'Toque na estrela de qualquer artigo para o guardar e ler offline.';
+
+  @override
+  String get articleNotFound => 'Artigo indisponível';
+
+  @override
+  String get articleNotFoundMessage =>
+      'Não foram fornecidos detalhes do artigo.';
 }

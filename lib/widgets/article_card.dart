@@ -59,7 +59,7 @@ class ArticleCard extends StatelessWidget {
                   width: 240,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 160),
-                    child: _ArticleImage(imageUrl: article.imageUrl),
+                    child: ArticleImage(imageUrl: article.imageUrl),
                   ),
                 ),
                 Expanded(child: textContent),
@@ -73,7 +73,7 @@ class ArticleCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 16 / 9,
-              child: _ArticleImage(imageUrl: article.imageUrl),
+              child: ArticleImage(imageUrl: article.imageUrl),
             ),
             textContent,
           ],
@@ -93,7 +93,7 @@ class ArticleCard extends StatelessWidget {
             child: SizedBox(
               width: 108,
               height: 92,
-              child: _ArticleImage(imageUrl: article.imageUrl),
+              child: ArticleImage(imageUrl: article.imageUrl),
             ),
           ),
           const SizedBox(width: 12),
@@ -125,8 +125,7 @@ class _ArticleTextBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final formattedDate =
-        DateFormat.yMMMd(l10n.localeName).add_Hm().format(article.publishedAt.toLocal());
+    final formattedDate = formatArticleDate(l10n, article.publishedAt);
     final metaStyle = theme.textTheme.labelSmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -178,30 +177,38 @@ class _ArticleTextBlock extends StatelessWidget {
   }
 }
 
-class _ArticleImage extends StatelessWidget {
-  const _ArticleImage({required this.imageUrl});
+/// Formats [publishedAt] in the current locale as a medium date with 24h time.
+String formatArticleDate(AppLocalizations l10n, DateTime publishedAt) =>
+    DateFormat.yMMMd(l10n.localeName).add_Hm().format(publishedAt.toLocal());
+
+/// Cached article image with a clean placeholder fallback when missing or offline.
+class ArticleImage extends StatelessWidget {
+  const ArticleImage({super.key, required this.imageUrl, this.iconSize = 32});
 
   final String? imageUrl;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
     final url = imageUrl;
     if (url == null || url.isEmpty) {
-      return const _ImagePlaceholder();
+      return _ImagePlaceholder(iconSize: iconSize);
     }
     return CachedNetworkImage(
       imageUrl: url,
       fit: BoxFit.cover,
       width: double.infinity,
       height: double.infinity,
-      placeholder: (_, _) => const _ImagePlaceholder(),
-      errorWidget: (_, _, _) => const _ImagePlaceholder(),
+      placeholder: (_, _) => _ImagePlaceholder(iconSize: iconSize),
+      errorWidget: (_, _, _) => _ImagePlaceholder(iconSize: iconSize),
     );
   }
 }
 
 class _ImagePlaceholder extends StatelessWidget {
-  const _ImagePlaceholder();
+  const _ImagePlaceholder({required this.iconSize});
+
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +219,7 @@ class _ImagePlaceholder extends StatelessWidget {
         child: ExcludeSemantics(
           child: Icon(
             Icons.newspaper_outlined,
-            size: 32,
+            size: iconSize,
             color: colorScheme.onSurfaceVariant,
           ),
         ),
