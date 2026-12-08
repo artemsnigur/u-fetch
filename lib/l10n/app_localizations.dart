@@ -146,12 +146,6 @@ abstract class AppLocalizations {
   /// **'Article'**
   String get articleDetailsTitle;
 
-  /// Placeholder text shown inside screens until implemented
-  ///
-  /// In en, this message translates to:
-  /// **'{section} screen'**
-  String shellPlaceholder(String section);
-
   /// Tagline shown in the Home screen header
   ///
   /// In en, this message translates to:

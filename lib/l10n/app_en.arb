@@ -32,15 +32,6 @@
   "@articleDetailsTitle": {
     "description": "Title for the article details screen"
   },
-  "shellPlaceholder": "{section} screen",
-  "@shellPlaceholder": {
-    "description": "Placeholder text shown inside screens until implemented",
-    "placeholders": {
-      "section": {
-        "type": "String"
-      }
-    }
-  },
   "homeSubtitle": "Top stories and news by category",
   "@homeSubtitle": {
     "description": "Tagline shown in the Home screen header"

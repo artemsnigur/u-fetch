@@ -34,11 +34,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get articleDetailsTitle => 'Article';
 
   @override
-  String shellPlaceholder(String section) {
-    return '$section screen';
-  }
-
-  @override
   String get homeSubtitle => 'Top stories and news by category';
 
   @override
