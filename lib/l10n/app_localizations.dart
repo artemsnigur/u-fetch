@@ -325,6 +325,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No article details were provided.'**
   String get articleNotFoundMessage;
+
+  /// Button label to toggle category visibility editing
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageCategories;
+
+  /// Button label to exit category editing mode
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Button label to create a custom keyword category
+  ///
+  /// In en, this message translates to:
+  /// **'Add topic'**
+  String get addTopic;
+
+  /// Dialog title for adding a custom keyword category
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom topic'**
+  String get addTopicTitle;
+
+  /// Input hint when adding a custom keyword category
+  ///
+  /// In en, this message translates to:
+  /// **'Topic keyword (e.g. robotics)'**
+  String get addTopicHint;
+
+  /// Validation message when topic keyword input is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a topic keyword.'**
+  String get topicRequiredError;
+
+  /// Cancel button label in dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Confirm add button label in dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// Tooltip for deleting a custom keyword category
+  ///
+  /// In en, this message translates to:
+  /// **'Delete topic'**
+  String get deleteTopic;
+
+  /// Subtitle for categories backed by a keyword search
+  ///
+  /// In en, this message translates to:
+  /// **'Keyword: {query}'**
+  String keywordCategorySubtitle(String query);
+
+  /// Heading shown when all categories are hidden
+  ///
+  /// In en, this message translates to:
+  /// **'No visible categories'**
+  String get emptyCategoriesTitle;
+
+  /// Subtitle shown when no categories are visible
+  ///
+  /// In en, this message translates to:
+  /// **'Enable categories in Manage or add a custom topic.'**
+  String get emptyCategoriesMessage;
+
+  /// Error message shown if saving or deleting a category fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update categories. Please try again.'**
+  String get categoryUpdateError;
+
+  /// Placeholder text in the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search news by keyword…'**
+  String get searchHint;
+
+  /// Tooltip for clearing the search query
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// Label above the search language filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get searchLanguageLabel;
+
+  /// Search language filter option meaning any language
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchLangAll;
+
+  /// Section label for quick category browsing on Search
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by category'**
+  String get browseCategories;
+
+  /// Empty initial prompt title on the Search screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search the news'**
+  String get searchPromptTitle;
+
+  /// Empty initial prompt message on the Search screen
+  ///
+  /// In en, this message translates to:
+  /// **'Type a keyword above or pick a category to explore.'**
+  String get searchPromptMessage;
+
+  /// Heading shown when keyword search returns no articles
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get searchNoResultsTitle;
+
+  /// Message shown when keyword search returns no articles
+  ///
+  /// In en, this message translates to:
+  /// **'No articles matched \"{query}\". Try another keyword or language.'**
+  String searchNoResultsMessage(String query);
+
+  /// Section title for language preferences in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageSection;
+
+  /// Option to use the device locale automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Follow device language'**
+  String get languageSystem;
+
+  /// Subtitle showing the active resolved language when following device
+  ///
+  /// In en, this message translates to:
+  /// **'Currently: {language}'**
+  String languageSystemSubtitle(String language);
+
+  /// English language option
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Portuguese language option
+  ///
+  /// In en, this message translates to:
+  /// **'Portuguese'**
+  String get languagePortuguese;
+
+  /// Explanation of how news language follows the interface language
+  ///
+  /// In en, this message translates to:
+  /// **'Headlines and category feeds follow the selected language. Unsupported device languages default to English.'**
+  String get settingsNewsLanguageNote;
+
+  /// Error message shown if saving a setting fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save setting. Please try again.'**
+  String get settingsSaveError;
 }
 
 class _AppLocalizationsDelegate

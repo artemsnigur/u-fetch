@@ -132,4 +132,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get articleNotFoundMessage => 'No article details were provided.';
+
+  @override
+  String get manageCategories => 'Manage';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get addTopic => 'Add topic';
+
+  @override
+  String get addTopicTitle => 'Add custom topic';
+
+  @override
+  String get addTopicHint => 'Topic keyword (e.g. robotics)';
+
+  @override
+  String get topicRequiredError => 'Enter a topic keyword.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String keywordCategorySubtitle(String query) {
+    return 'Keyword: $query';
+  }
+
+  @override
+  String get emptyCategoriesTitle => 'No visible categories';
+
+  @override
+  String get emptyCategoriesMessage =>
+      'Enable categories in Manage or add a custom topic.';
+
+  @override
+  String get categoryUpdateError =>
+      'Could not update categories. Please try again.';
+
+  @override
+  String get searchHint => 'Search news by keyword…';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get searchLanguageLabel => 'Language';
+
+  @override
+  String get searchLangAll => 'All';
+
+  @override
+  String get browseCategories => 'Browse by category';
+
+  @override
+  String get searchPromptTitle => 'Search the news';
+
+  @override
+  String get searchPromptMessage =>
+      'Type a keyword above or pick a category to explore.';
+
+  @override
+  String get searchNoResultsTitle => 'No results found';
+
+  @override
+  String searchNoResultsMessage(String query) {
+    return 'No articles matched \"$query\". Try another keyword or language.';
+  }
+
+  @override
+  String get settingsLanguageSection => 'Language';
+
+  @override
+  String get languageSystem => 'Follow device language';
+
+  @override
+  String languageSystemSubtitle(String language) {
+    return 'Currently: $language';
+  }
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languagePortuguese => 'Portuguese';
+
+  @override
+  String get settingsNewsLanguageNote =>
+      'Headlines and category feeds follow the selected language. Unsupported device languages default to English.';
+
+  @override
+  String get settingsSaveError => 'Could not save setting. Please try again.';
 }

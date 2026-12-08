@@ -136,4 +136,102 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get articleNotFoundMessage =>
       'Não foram fornecidos detalhes do artigo.';
+
+  @override
+  String get manageCategories => 'Gerir';
+
+  @override
+  String get done => 'Concluído';
+
+  @override
+  String get addTopic => 'Adicionar tema';
+
+  @override
+  String get addTopicTitle => 'Adicionar tema personalizado';
+
+  @override
+  String get addTopicHint => 'Palavra-chave (ex.: robótica)';
+
+  @override
+  String get topicRequiredError => 'Introduza uma palavra-chave.';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get add => 'Adicionar';
+
+  @override
+  String get deleteTopic => 'Eliminar tema';
+
+  @override
+  String keywordCategorySubtitle(String query) {
+    return 'Palavra-chave: $query';
+  }
+
+  @override
+  String get emptyCategoriesTitle => 'Sem categorias visíveis';
+
+  @override
+  String get emptyCategoriesMessage =>
+      'Ative categorias em Gerir ou adicione um tema personalizado.';
+
+  @override
+  String get categoryUpdateError =>
+      'Não foi possível atualizar as categorias. Tente novamente.';
+
+  @override
+  String get searchHint => 'Pesquisar notícias por palavra-chave…';
+
+  @override
+  String get clearSearch => 'Limpar pesquisa';
+
+  @override
+  String get searchLanguageLabel => 'Idioma';
+
+  @override
+  String get searchLangAll => 'Todos';
+
+  @override
+  String get browseCategories => 'Explorar por categoria';
+
+  @override
+  String get searchPromptTitle => 'Pesquisar notícias';
+
+  @override
+  String get searchPromptMessage =>
+      'Escreva uma palavra-chave acima ou escolha uma categoria.';
+
+  @override
+  String get searchNoResultsTitle => 'Sem resultados';
+
+  @override
+  String searchNoResultsMessage(String query) {
+    return 'Nenhum artigo correspondeu a \"$query\". Tente outra palavra-chave ou idioma.';
+  }
+
+  @override
+  String get settingsLanguageSection => 'Idioma';
+
+  @override
+  String get languageSystem => 'Seguir idioma do dispositivo';
+
+  @override
+  String languageSystemSubtitle(String language) {
+    return 'Atual: $language';
+  }
+
+  @override
+  String get languageEnglish => 'Inglês';
+
+  @override
+  String get languagePortuguese => 'Português';
+
+  @override
+  String get settingsNewsLanguageNote =>
+      'Os destaques e categorias seguem o idioma selecionado. Idiomas não suportados usam Inglês.';
+
+  @override
+  String get settingsSaveError =>
+      'Não foi possível guardar a definição. Tente novamente.';
 }

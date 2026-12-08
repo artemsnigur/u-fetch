@@ -11,6 +11,7 @@ import 'package:u_fetch/routes.dart';
 import 'package:u_fetch/screens/article/article_screen.dart';
 import 'package:u_fetch/screens/news_list/news_list_screen.dart';
 import 'package:u_fetch/screens/search/search_screen.dart';
+import 'package:u_fetch/state/categories_controller.dart';
 import 'package:u_fetch/state/favourites_controller.dart';
 import 'package:u_fetch/state/settings_controller.dart';
 
@@ -31,6 +32,9 @@ Widget _buildTestApp(
         ChangeNotifierProvider(
           create: (_) => FavouritesController(FakeFavouritesRepository()),
         ),
+      ChangeNotifierProvider(
+        create: (_) => CategoriesController(FakeCategoriesRepository()),
+      ),
     ],
     child: const UFetchApp(),
   );

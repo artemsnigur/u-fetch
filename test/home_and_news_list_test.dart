@@ -13,6 +13,7 @@ import 'package:u_fetch/routes.dart';
 import 'package:u_fetch/screens/article/article_screen.dart';
 import 'package:u_fetch/screens/home/home_screen.dart';
 import 'package:u_fetch/screens/news_list/news_list_screen.dart';
+import 'package:u_fetch/state/categories_controller.dart';
 import 'package:u_fetch/state/favourites_controller.dart';
 import 'package:u_fetch/state/settings_controller.dart';
 import 'package:u_fetch/widgets/article_card.dart';
@@ -59,6 +60,9 @@ Widget _wrapWithProviders({
       ChangeNotifierProvider.value(value: settings),
       ChangeNotifierProvider(
         create: (_) => FavouritesController(FakeFavouritesRepository()),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CategoriesController(FakeCategoriesRepository()),
       ),
     ],
     child: Consumer<SettingsController>(

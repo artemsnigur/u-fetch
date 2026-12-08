@@ -161,5 +161,136 @@
   "articleNotFoundMessage": "No article details were provided.",
   "@articleNotFoundMessage": {
     "description": "Message shown if ArticleScreen opens without an article"
+  },
+  "manageCategories": "Manage",
+  "@manageCategories": {
+    "description": "Button label to toggle category visibility editing"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Button label to exit category editing mode"
+  },
+  "addTopic": "Add topic",
+  "@addTopic": {
+    "description": "Button label to create a custom keyword category"
+  },
+  "addTopicTitle": "Add custom topic",
+  "@addTopicTitle": {
+    "description": "Dialog title for adding a custom keyword category"
+  },
+  "addTopicHint": "Topic keyword (e.g. robotics)",
+  "@addTopicHint": {
+    "description": "Input hint when adding a custom keyword category"
+  },
+  "topicRequiredError": "Enter a topic keyword.",
+  "@topicRequiredError": {
+    "description": "Validation message when topic keyword input is empty"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button label in dialogs"
+  },
+  "add": "Add",
+  "@add": {
+    "description": "Confirm add button label in dialogs"
+  },
+  "deleteTopic": "Delete topic",
+  "@deleteTopic": {
+    "description": "Tooltip for deleting a custom keyword category"
+  },
+  "keywordCategorySubtitle": "Keyword: {query}",
+  "@keywordCategorySubtitle": {
+    "description": "Subtitle for categories backed by a keyword search",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyCategoriesTitle": "No visible categories",
+  "@emptyCategoriesTitle": {
+    "description": "Heading shown when all categories are hidden"
+  },
+  "emptyCategoriesMessage": "Enable categories in Manage or add a custom topic.",
+  "@emptyCategoriesMessage": {
+    "description": "Subtitle shown when no categories are visible"
+  },
+  "categoryUpdateError": "Could not update categories. Please try again.",
+  "@categoryUpdateError": {
+    "description": "Error message shown if saving or deleting a category fails"
+  },
+  "searchHint": "Search news by keyword…",
+  "@searchHint": {
+    "description": "Placeholder text in the search field"
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Tooltip for clearing the search query"
+  },
+  "searchLanguageLabel": "Language",
+  "@searchLanguageLabel": {
+    "description": "Label above the search language filter chips"
+  },
+  "searchLangAll": "All",
+  "@searchLangAll": {
+    "description": "Search language filter option meaning any language"
+  },
+  "browseCategories": "Browse by category",
+  "@browseCategories": {
+    "description": "Section label for quick category browsing on Search"
+  },
+  "searchPromptTitle": "Search the news",
+  "@searchPromptTitle": {
+    "description": "Empty initial prompt title on the Search screen"
+  },
+  "searchPromptMessage": "Type a keyword above or pick a category to explore.",
+  "@searchPromptMessage": {
+    "description": "Empty initial prompt message on the Search screen"
+  },
+  "searchNoResultsTitle": "No results found",
+  "@searchNoResultsTitle": {
+    "description": "Heading shown when keyword search returns no articles"
+  },
+  "searchNoResultsMessage": "No articles matched \"{query}\". Try another keyword or language.",
+  "@searchNoResultsMessage": {
+    "description": "Message shown when keyword search returns no articles",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguageSection": "Language",
+  "@settingsLanguageSection": {
+    "description": "Section title for language preferences in Settings"
+  },
+  "languageSystem": "Follow device language",
+  "@languageSystem": {
+    "description": "Option to use the device locale automatically"
+  },
+  "languageSystemSubtitle": "Currently: {language}",
+  "@languageSystemSubtitle": {
+    "description": "Subtitle showing the active resolved language when following device",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option"
+  },
+  "languagePortuguese": "Portuguese",
+  "@languagePortuguese": {
+    "description": "Portuguese language option"
+  },
+  "settingsNewsLanguageNote": "Headlines and category feeds follow the selected language. Unsupported device languages default to English.",
+  "@settingsNewsLanguageNote": {
+    "description": "Explanation of how news language follows the interface language"
+  },
+  "settingsSaveError": "Could not save setting. Please try again.",
+  "@settingsSaveError": {
+    "description": "Error message shown if saving a setting fails"
   }
 }
