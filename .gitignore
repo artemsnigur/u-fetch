@@ -49,3 +49,6 @@ app.*.map.json
 
 # API keys (passed with --dart-define-from-file=env.json); see env.example.json
 env.json
+
+# Rendered from docs/TECHNICAL_REPORT.md to make the PDF
+docs/report.html

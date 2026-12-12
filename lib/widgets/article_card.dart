@@ -51,20 +51,18 @@ class ArticleCard extends StatelessWidget {
         );
 
         if (wide) {
-          return IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 240,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 160),
-                    child: ArticleImage(imageUrl: article.imageUrl),
-                  ),
-                ),
-                Expanded(child: textContent),
-              ],
-            ),
+          // Fixed image size: a loaded network image has no finite intrinsic
+          // height, so IntrinsicHeight here broke the card in landscape.
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 240,
+                height: 180,
+                child: ArticleImage(imageUrl: article.imageUrl),
+              ),
+              Expanded(child: textContent),
+            ],
           );
         }
 
