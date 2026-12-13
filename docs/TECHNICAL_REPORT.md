@@ -9,7 +9,7 @@ Authentication (anonymous), Cloud Firestore and SharedPreferences.
 
 ---
 
-## 1. Introduction
+## 1. General description of the application
 
 U-Fetch is a news reader organized by thematic categories. The home screen shows the featured story and the latest
 headlines; the user opens a category (General, World, Politics, Economy, Technology, Culture, Sports, Science,
@@ -21,35 +21,13 @@ News are fetched from the **GNews** REST API (free plan). Favourites and the use
 **Cloud Firestore** under an anonymous Firebase user, so they survive restarts and can be shown without internet.
 The chosen language is stored with **SharedPreferences**.
 
-This report describes the architecture, the technical decisions, how the API data is processed, how persistence
-and localization work, the user interface in both orientations, the tests, the difficulties we met and what we
-would improve.
+The report follows the structure required by the assignment: architecture and project organization, technical
+solutions, the API and how its data is processed, Firebase and SharedPreferences, multilingual support, the
+implemented features (with screenshots), tests, challenges, and limitations with opportunities for improvement.
 
 ---
 
-## 2. Requirements coverage
-
-| Requirement | Implementation | Status |
-|---|---|---|
-| Home: app name, image, featured and latest news (image, title, summary, date), access to categories and favourites | `HomeScreen`: brand card with shortcuts, `ArticleCard.featured` for the first headline, compact cards for the rest, pull to refresh | Done |
-| Categories list, each opens its news list | `CategoriesScreen` reads `CategoriesController` (Firestore); a tap opens `NewsListScreen(category)` | Done |
-| News list from a REST API, refresh, keyword search | `GNewsNewsRepository` (`http`); refresh button and pull to refresh bypass the cache; search icon on every list | Done |
-| Details: title, image, summary, content, source, author, date/time, open original, add/remove favourite | `ArticleScreen`; author shown when the source provides it; `url_launcher` opens the original in the browser; star in the app bar and a button at the bottom | Done |
-| Fallback when the content is partial | `Article.isTruncated` detects the "… [N chars]" suffix of the free plan; the screen shows the readable part, a notice and "Read full article" | Done |
-| Favourites saved and restored across sessions, shown without the API | `FirestoreFavouritesRepository` stores the whole article; the Firestore offline cache serves them without internet | Done |
-| Search by keyword, browse by category, language filter, "no results" message | `SearchScreen` with All / English / Portuguese chips, category shortcuts and an empty state | Done |
-| Settings: Portuguese and English, device language first, manual change saved | `SettingsScreen` (follow device, English, Portuguese); `SettingsController` + SharedPreferences | Done |
-| Navigation between screens, main navigation | Named routes (`routes.dart`); bottom `NavigationBar` in portrait, `NavigationRail` in landscape | Done |
-| Code split into components, separation of concerns | Models, repositories, controllers, screens and widgets in separate folders (section 3) | Done |
-| HTTP + JSON into Dart objects, errors (no internet, service down, invalid response, empty result) | `Article.fromGNews`; `NewsException` with six kinds, each with a localized message; empty and error views with retry | Done |
-| API key not in public source code | `--dart-define-from-file=env.json`; `env.json` is git-ignored and only included in the submitted ZIP | Done |
-| Persistence of favourites, categories and language | Firestore (favourites, categories) and SharedPreferences (language) | Done |
-| Portrait and landscape without losing information | Breakpoints with `LayoutBuilder`: two-column categories, side-by-side image and text, navigation rail | Done |
-| Error handling without crashes, accessibility | Every API call goes through `NewsException`; semantics labels, tooltips, 48 dp targets, tested at 2× text size | Done |
-
----
-
-## 3. Architecture and organization
+## 2. Architecture and project organization
 
 The app follows a simple layered structure. Screens never call `http` or Firestore directly; they talk to
 controllers and repositories, which are created once in `main.dart` and provided with `provider`.
@@ -69,16 +47,6 @@ Screens / widgets  ──>  Controllers (ChangeNotifier)  ──>  Repositories 
 | `lib/widgets/` | `ArticleCard`, `ArticleImage`, loading / error / empty views |
 | `lib/l10n/` | `app_en.arb` (source), `app_pt.arb`, generated `AppLocalizations` |
 
-**State.** App-wide state that several screens share (favourites, categories, language) lives in
-`ChangeNotifier` controllers. A news list belongs to one screen only, so it is kept in that screen's `State`
-(`NewsFeedMixin`). The mixin also ignores late responses from an older request and reloads the list when the
-interface language changes.
-
-**Interfaces and fakes.** The data contract (models and repository interfaces) was agreed and pushed on the first
-day together with fake implementations. The interface could be built and tested on sample data while the GNews
-client and Firestore were written in parallel; when the key is missing the app still starts with the fake news
-repository. All widget tests use the fakes.
-
 **Team and workflow.** GitHub repository with `develop` as the integration branch and `main` for the submitted
 code; one issue and one feature branch per task, pull requests checked by GitHub Actions (`flutter analyze` and
 `flutter test`). Artem Snigur did the data layer, API, Firebase, tests of the data layer and packaging; Musa Baba
@@ -86,7 +54,43 @@ Akanya did the screens, navigation, localization, layouts and accessibility with
 
 ---
 
-## 4. API and data processing
+## 3. Technical solutions adopted
+
+**State management with `provider`.** App-wide state that several screens share (favourites, categories, language) lives in
+`ChangeNotifier` controllers. A news list belongs to one screen only, so it is kept in that screen's `State`
+(`NewsFeedMixin`). The mixin also ignores late responses from an older request and reloads the list when the
+interface language changes.
+
+**Repository interfaces with fake implementations.** The data contract (models and repository interfaces) was agreed and pushed on the first
+day together with fake implementations. The interface could be built and tested on sample data while the GNews
+client and Firestore were written in parallel; when the key is missing the app still starts with the fake news
+repository. All widget tests use the fakes.
+
+**API key outside the source code.** The key is passed at build time with `--dart-define-from-file=env.json` and read
+with `String.fromEnvironment`; `env.json` is git-ignored (section 4).
+
+**Cache and rate-limit handling.** GNews responses are kept in memory for 10 minutes and a rate-limited request is
+retried once, so normal use stays within the free plan (section 4).
+
+**One error type for the whole interface.** The repository turns every network, HTTP and JSON failure into a
+`NewsException` with a kind; screens only map the kind to a localized message (with a retry button when nothing is
+shown yet), so a failure never ends the app (section 4).
+
+**Anonymous Firebase user and per-user documents.** No login is needed, but every installation has its own
+`users/{uid}` data protected by security rules (section 5).
+
+**Firestore offline cache with writes that are not awaited.** Favourites and categories change on screen at once,
+also without internet, and are sent when the connection returns (section 5).
+
+**Generated localizations.** All text comes from ARB files through `gen-l10n`, and the locale follows the device
+unless the user picks one (section 6).
+
+**Layouts driven by the available width.** `LayoutBuilder` and `MediaQuery` breakpoints change the navigation, the
+number of columns and the image position, instead of separate portrait and landscape screens (section 7.2).
+
+---
+
+## 4. API used and data retrieval/processing
 
 **Endpoints.** GNews v4, at most 10 articles per request:
 
@@ -130,7 +134,7 @@ format), so the public repository never contains the key.
 
 ---
 
-## 5. Persistence: Firebase and SharedPreferences
+## 5. Firebase integration and data persistence
 
 **Anonymous user.** On start the app signs in anonymously (`AnonymousUser`); there is no login screen. The user id
 separates the data of each installation. The repositories listen to `authStateChanges()`, so they start reading as
@@ -177,7 +181,42 @@ language.
 
 ---
 
-## 7. User interface and orientation
+## 7. Implemented features
+
+The main features of the application:
+
+- home with the featured story and the latest headlines, pull to refresh;
+- nine categories plus keyword topics added by the user; categories can be hidden and shown;
+- news list of each category with refresh and access to search;
+- article details with image, summary, content, source, date, link to the original and a notice when the API only
+  returns part of the text;
+- favourites stored in Firestore, kept across sessions and readable without internet;
+- keyword search with a language filter (All / English / Portuguese), category shortcuts and a "No results found"
+  message;
+- settings with the language: follow the device, English or Portuguese;
+- portrait and landscape layouts, screen reader labels and large text support.
+
+### 7.1 Requirements coverage
+
+| Requirement | Implementation | Status |
+|---|---|---|
+| Home: app name, image, featured and latest news (image, title, summary, date), access to categories and favourites | `HomeScreen`: brand card with the app name, logo icon and shortcuts, `ArticleCard.featured` for the first headline, compact cards for the rest, pull to refresh | Done |
+| Categories list, each opens its news list | `CategoriesScreen` reads `CategoriesController` (Firestore); a tap opens `NewsListScreen(category)` | Done |
+| News list from a REST API, refresh, keyword search | `GNewsNewsRepository` (`http`); refresh button and pull to refresh bypass the cache; search icon on every list | Done |
+| Details: title, image, summary, content, source, author, date/time, open original, add/remove favourite | `ArticleScreen`; author shown when the source provides it; `url_launcher` opens the original in the browser; star in the app bar and a button at the bottom | Done |
+| Fallback when the content is partial | `Article.isTruncated` detects the "… [N chars]" suffix of the free plan; the screen shows the readable part, a notice and "Read full article" | Done |
+| Favourites saved and restored across sessions, shown without the API | `FirestoreFavouritesRepository` stores the whole article; the Firestore offline cache serves them without internet | Done |
+| Search by keyword, browse by category, language filter, "no results" message | `SearchScreen` with All / English / Portuguese chips, category shortcuts and an empty state | Done |
+| Settings: Portuguese and English, device language first, manual change saved | `SettingsScreen` (follow device, English, Portuguese); `SettingsController` + SharedPreferences | Done |
+| Navigation between screens, main navigation | Named routes (`routes.dart`); bottom `NavigationBar` in portrait, `NavigationRail` in landscape | Done |
+| Code split into components, separation of concerns | Models, repositories, controllers, screens and widgets in separate folders (section 2) | Done |
+| HTTP + JSON into Dart objects, errors (no internet, service down, invalid response, empty result) | `Article.fromGNews`; `NewsException` with six kinds, each with a localized message; empty and error views with retry | Done |
+| API key not in public source code | `--dart-define-from-file=env.json`; `env.json` is git-ignored and only included in the submitted ZIP | Done |
+| Persistence of favourites, categories and language | Firestore (favourites, categories) and SharedPreferences (language) | Done |
+| Portrait and landscape without losing information | Breakpoints with `LayoutBuilder`: two-column categories, side-by-side image and text, navigation rail | Done |
+| Error handling without crashes, accessibility | Every API call goes through `NewsException`; semantics labels, tooltips, 48 dp targets, tested at 2× text size | Done |
+
+### 7.2 User interface, orientation and accessibility
 
 **Screens.** Home, Categories, Favourites and Settings are the four main destinations, kept alive in an
 `IndexedStack` so each keeps its scroll position. News list, Article and Search are pushed with named routes.
@@ -202,9 +241,7 @@ view. Images use `cached_network_image` with a placeholder when there is no imag
 - Touch targets are at least 48 dp.
 - A widget test renders every screen at 2× text size in portrait and landscape and fails on any overflow.
 
----
-
-## 8. Screenshots
+### 7.3 Screenshots
 
 <div class="shots">
 <figure><img src="images/en-home.jpg"><figcaption>Home (EN)</figcaption></figure>
@@ -230,7 +267,7 @@ view. Images use `cached_network_image` with a placeholder when there is no imag
 
 ---
 
-## 9. Testing
+## 8. Testing
 
 | Level | What | Count |
 |---|---|---|
@@ -238,13 +275,18 @@ view. Images use `cached_network_image` with a placeholder when there is no imag
 | Widget | App shell and navigation, home and lists (loading, error, empty, refresh, language change), details and favourites, categories, search and settings, landscape and 2× text without overflow | 25 |
 | Integration (`integration_test/`, real Firestore on an emulator) | Favourite saved with all fields and removed; favourites offline (`disableNetwork`); categories seeded, hidden and shown; rules deny another user's data | 4 |
 
-The unit and widget tests run in GitHub Actions on every pull request. In addition the release build was tested
-by hand on an Android emulator with the real API, in both languages and orientations: home, category lists,
-details, favourites after restart, custom topic, search with filter and language change.
+The unit and widget tests run in GitHub Actions on every pull request. In addition the release build from the
+submitted ZIP was tested by hand on an Android emulator with the real API, in both languages and orientations:
+
+- home, category lists, details, custom topic, search with the language filter;
+- a nonsense keyword shows "No results found";
+- without network (Wi-Fi and mobile data off, app restarted) the home screen shows the no-internet message with
+  "Try again", while favourites, their details and the categories open from the Firestore cache;
+- favourites, the custom topic and a manually chosen language are still there after the app is closed and opened.
 
 ---
 
-## 10. Challenges
+## 9. Challenges encountered
 
 - **Limits of the GNews free plan.** Content is cut to a few hundred characters, there are 100 requests a day and
   no author field. We show the readable part with a clear link to the original article, cache responses, and show
@@ -264,7 +306,7 @@ details, favourites after restart, custom topic, search with filter and language
 
 ---
 
-## 11. Limitations and future work
+## 10. Limitations and opportunities for improvement
 
 - The API key is inside the APK (as with any key compiled into a client). A small backend or proxy would keep it
   on a server and could also share the cache between users.
