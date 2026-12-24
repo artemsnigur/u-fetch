@@ -2,10 +2,14 @@
 
 **Mobile Architectures** · Bachelor in Informatics Engineering · Coimbra Institute of Engineering (ISEC) · 2026/27
 
-**Authors:** Musa Baba Akanya (a2026109854) · Artem Snigur (a2026122037)
+**Authors:** Musa Baba Akanya · Artem Snigur
 
 **Project:** Flutter application for Android (`pt.isec.amov.u_fetch`), Dart, `provider`, GNews REST API, Firebase
 Authentication (anonymous), Cloud Firestore and SharedPreferences.
+
+> This is the report as handed in on 13 December 2026. One thing has changed in the code since then: the Firebase
+> project is no longer part of the source. It is set in `env.json`, and without it favourites and categories are kept
+> in memory.
 
 ---
 

@@ -7,6 +7,7 @@ import 'config.dart';
 import 'data/anonymous_user.dart';
 import 'data/categories_repository.dart';
 import 'data/fake/fake_news_repository.dart';
+import 'data/fake/fake_stores.dart';
 import 'data/favourites_repository.dart';
 import 'data/news_repository.dart';
 import 'data/settings_repository.dart';
@@ -16,13 +17,16 @@ import 'state/favourites_controller.dart';
 import 'state/settings_controller.dart';
 
 /// Wires the data layer. News come from GNews when a key is set in env.json, otherwise from sample
-/// articles. Favourites and categories live in Firestore, the language in SharedPreferences.
+/// articles. Favourites and categories live in Firestore when a project is set there, otherwise in
+/// memory. The language is in SharedPreferences.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // Create the anonymous user now; without internet on the very first launch this fails
-  // quietly and is retried when the user saves something.
-  AnonymousUser().uid().ignore();
+  if (hasFirebase) {
+    await Firebase.initializeApp(options: firebaseOptions);
+    // Create the anonymous user now; without internet on the very first launch this fails
+    // quietly and is retried when the user saves something.
+    AnonymousUser().uid().ignore();
+  }
   final settings = SettingsController(SharedPrefsSettingsRepository());
   await settings.load();
 
@@ -31,8 +35,16 @@ Future<void> main() async {
       providers: [
         Provider<NewsRepository>(create: (_) => hasGnewsApiKey ? GNewsNewsRepository() : FakeNewsRepository()),
         ChangeNotifierProvider.value(value: settings),
-        ChangeNotifierProvider(create: (_) => FavouritesController(FirestoreFavouritesRepository())),
-        ChangeNotifierProvider(create: (_) => CategoriesController(FirestoreCategoriesRepository())),
+        ChangeNotifierProvider(
+          create: (_) => FavouritesController(
+            hasFirebase ? FirestoreFavouritesRepository() : FakeFavouritesRepository(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CategoriesController(
+            hasFirebase ? FirestoreCategoriesRepository() : FakeCategoriesRepository(),
+          ),
+        ),
       ],
       child: const UFetchApp(),
     ),

@@ -9,13 +9,13 @@ import 'package:u_fetch/data/favourites_repository.dart';
 import 'package:u_fetch/firebase_options.dart';
 import 'package:u_fetch/models/news_category.dart';
 
-/// Runs against the real Firebase project on a device or emulator:
-/// `flutter test integration_test`.
+/// Runs against your Firebase project on a device or emulator:
+/// `flutter test integration_test --dart-define-from-file=env.json`.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(options: firebaseOptions);
     await AnonymousUser().uid();
   });
 

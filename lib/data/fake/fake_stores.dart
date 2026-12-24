@@ -6,7 +6,7 @@ import '../categories_repository.dart';
 import '../favourites_repository.dart';
 import '../settings_repository.dart';
 
-/// In-memory favourites (lost on restart): for screens and tests until Firestore is wired.
+/// In-memory favourites (lost on restart): for tests, and for builds without a Firebase project.
 class FakeFavouritesRepository implements FavouritesRepository {
   final _items = <Article>[];
   final _changes = StreamController<List<Article>>.broadcast();

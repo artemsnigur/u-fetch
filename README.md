@@ -1,69 +1,87 @@
 # U-Fetch
 
-Flutter app (Android) for browsing news by thematic category, with search, favourites and a Portuguese/English
-interface. News come from the [GNews](https://gnews.io/) REST API; favourites and the category list are stored in
-Cloud Firestore, the chosen language in SharedPreferences.
+A news reader for Android, made with Flutter. Browse headlines by category, search, and
+save articles to read later. The app is in English and Portuguese.
 
-Practical work for **Mobile Architectures** (ISEC, 2026/27) by Musa Baba Akanya (a2026109854) and Artem Snigur
-(a2026122037). The technical report is in `docs/TECHNICAL_REPORT.pdf`.
+| | | | |
+|---|---|---|---|
+| ![Home screen with the featured story](docs/images/en-home.jpg) | ![List of categories](docs/images/en-categories.jpg) | ![An article with its source and a link to the original](docs/images/en-details.jpg) | ![Search in the Portuguese interface](docs/images/pt-search.jpg) |
+| Home | Categories | Article | Search, in Portuguese |
 
-## Features
+Made by [Musa Baba Akanya](https://github.com/Musababa123-code) (screens, navigation, languages,
+layouts) and [Artem Snigur](https://github.com/artemsnigur) (news API, storage, Firebase),
+for the Mobile Architectures course at ISEC, Coimbra.
 
-- Home with the featured story and the latest headlines, pull to refresh.
-- Categories (General, World, Politics, Economy, Technology, Culture, Sports, Science, Health), custom keyword
-  topics, show and hide categories.
-- Article details with image, summary, content, source, date and a link to the original article; a notice when
-  the API only returns part of the text.
-- Favourites saved in Firestore, available after restarting the app and without internet.
-- Search by keyword with a language filter (all, English, Portuguese).
-- Portuguese and English: the device language is used first, a manual choice is saved.
-- Portrait and landscape layouts, screen reader labels, large text.
+## What it does
 
-## Build and run
+- Shows the latest headlines and nine categories. You can add topics of your own and hide
+  the ones you don't read.
+- Searches by keyword, in English, Portuguese or both.
+- Keeps favourites in the cloud, so they are there after a restart and without internet.
+- Explains what went wrong: no connection, daily limit reached or nothing found each have
+  their own message and a way to try again.
+- Has its own layout for landscape, labels for screen readers, and room for large text.
 
-1. Install Flutter (stable, 3.50 or newer) and the Android SDK; check with `flutter doctor`.
-2. API key: copy `env.example.json` to `env.json` and put a GNews API key in it. `env.json` is ignored by git, so
-   the key never reaches the public repository. The submitted ZIP already contains `env.json`.
-3. Run on an Android device or emulator:
+![Home screen in landscape](docs/images/en-land-home.jpg)
 
-   ```sh
-   flutter pub get
-   flutter run --dart-define-from-file=env.json
-   ```
+## Try it
 
-Without a key (`env.json` missing or with the placeholder value) the app uses built-in sample articles, so the
-screens can still be tried.
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer and an Android
+phone or emulator.
 
-### Firebase
+```bash
+flutter pub get
+flutter run
+```
 
-The app uses the Firebase project `u-fetch-amov-g2l6i`; its Android configuration is committed
-(`android/app/google-services.json`, `lib/firebase_options.dart`), so no setup is needed to build. Each install
-signs in anonymously and keeps its data under `users/{uid}`. The security rules are in `firestore.rules`
-(deploy with `firebase deploy --only firestore:rules`).
+This starts the app with **sample articles**. Favourites are then kept until you close it.
+
+For real news, copy `env.example.json` to `env.json`, put in a free key from
+[gnews.io](https://gnews.io/) and run:
+
+```bash
+flutter run --dart-define-from-file=env.json
+```
+
+To keep favourites in the cloud, add the values of your own Firebase project to the same
+file. It needs anonymous sign-in, Cloud Firestore and the rules from
+[firestore.rules](firestore.rules).
+
+## How it is built
+
+```mermaid
+flowchart LR
+    S["Screens"] --> C["Controllers"] --> R["Repository interfaces"]
+    S --> R
+    R --> G["GNews API"]
+    R --> F[("Firestore")]
+    R --> P["Phone storage"]
+    R --> M["Sample data"]
+```
+
+Screens never talk to the network directly. Every source of data sits behind an interface and
+has a second version with sample data. That is how two people could work at the same time, and
+it is why the tests need no internet.
+
+More detail: [technical report](docs/TECHNICAL_REPORT.md).
 
 ## Tests
 
-```sh
+```bash
 flutter analyze
-flutter test                                   # models, GNews client, controllers, all screens
-flutter test integration_test -d <device-id>   # real Firestore: favourites, offline, categories, rules
+flutter test
 ```
 
-GitHub Actions runs `flutter analyze` and `flutter test` on every pull request.
+They cover the news client and its errors, the controllers, and every screen in both
+orientations. A separate test in `integration_test/` checks a real Firebase project.
 
-## Project structure
+## Known limits
 
-```
-lib/
-  main.dart        Firebase init, providers
-  app.dart         MaterialApp, theme, localization, navigation shell (bottom bar / rail)
-  config.dart      GNews key (from env.json) and base URL
-  models/          Article, NewsCategory
-  data/            repositories: GNews (http), Firestore, SharedPreferences, fakes
-  state/           ChangeNotifier controllers: favourites, categories, settings
-  screens/         home, categories, news list, article, favourites, search, settings
-  widgets/         article card, loading / error / empty views
-  l10n/            app_en.arb (source), app_pt.arb
-test/              unit and widget tests
-integration_test/  Firestore tests on a device
-```
+- GNews's free plan allows 100 requests a day and cuts articles short, so the app links to the
+  original page.
+- News lists need a connection. Only favourites can be read offline.
+- Reinstalling the app creates a new anonymous user, without the old favourites.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
